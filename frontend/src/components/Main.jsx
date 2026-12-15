@@ -1616,6 +1616,33 @@ const LogoPanel = ({ title, subtitle, items, className }) => (
     </div>
   </div>
 );
+// ==================Hero==========================
+
+import Hero2 from "../assets/hero2.jpeg"; // নতুন ইমেজ
+import Hero3 from "../assets/hero3.jpeg"; // নতুন ইমেজ
+
+const heroSlides = [
+  {
+    image: Hero,
+    lines: ["Innovation Woven", "Into Every"],
+    highlight: "Fiber.",
+    desc: "Delivering premium quality elastic products through advanced technology, skilled craftsmanship and international manufacturing standards.",
+  },
+  {
+    image: Hero2,
+    lines: ["Precision Built", "For Every"],
+    highlight: "Garment.",
+    desc: "From woven to knitted and jacquard elastic, we produce consistent quality for leading RMG brands.",
+  },
+  {
+    image: Hero3,
+    lines: ["Modern Machines,", "Skilled"],
+    highlight: "Hands.",
+    desc: "Our own factory in Narayangonj combines advanced machinery with an experienced production team.",
+  },
+];
+
+const HERO_TIME = 6000; // ms
 
 /* ============================================================
    MAIN
@@ -1656,12 +1683,26 @@ const Main = () => {
     return () => clearTimeout(t);
   }, [csrIndex, csrPaused]);
 
+  // ====================HERO=====================
+  const [heroIndex, setHeroIndex] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
+
+  const heroNext = () => setHeroIndex((p) => (p + 1) % heroSlides.length);
+  const heroPrev = () =>
+    setHeroIndex((p) => (p - 1 + heroSlides.length) % heroSlides.length);
+
+  useEffect(() => {
+    if (heroPaused) return;
+    const t = setTimeout(heroNext, HERO_TIME);
+    return () => clearTimeout(t);
+  }, [heroIndex, heroPaused]);
+  const HERO_TIME = 6000;
   return (
     <main className="overflow-x-hidden">
       {/* ================= HERO ================= */}
-      <section
+      {/* <section
         id="home"
-        className="relative flex min-h-[560px] items-center bg-cover bg-center bg-no-repeat md:min-h-[650px]"
+        className="relative flex min-h-[560px] items-center bg-cover bg-center md:bg-top md:py-40 bg-no-repeat  md:min-h-[650px]"
         style={{ backgroundImage: `url(${Hero})` }}
       >
         <div className="absolute inset-0 bg-gradient-to-r from-[#102B3B]/95 via-[#102B3B]/75 to-[#102B3B]/30" />
@@ -1715,10 +1756,129 @@ const Main = () => {
               </motion.a>
             </motion.div>
           </motion.div>
+        </div> */}
+
+      {/* Bottom label (মোবাইলে লুকানো) */}
+      {/* <div className="absolute bottom-0 left-0 right-0 hidden border-t border-white/20 bg-[#142C3B]/50 backdrop-blur-md sm:block">
+          <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-4 px-6 py-5 text-sm text-white">
+            <span>Precision Manufacturing</span>
+            <span>Quality Driven Production</span>
+            <span>Customer Focused Solutions</span>
+          </div>
+        </div>
+      </section> */}
+
+      {/* ================= HERO ================= */}
+      <section
+        id="home"
+        onMouseEnter={() => setHeroPaused(true)}
+        onMouseLeave={() => setHeroPaused(false)}
+        className="relative flex min-h-[560px] items-center overflow-hidden bg-[#102B3B] md:min-h-[650px] md:py-40"
+      >
+        {/* Background slides */}
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={heroIndex}
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "-30%", opacity: 0 }}
+            transition={{ duration: 1, ease: [0.77, 0, 0.18, 1] }}
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat md:bg-top"
+            style={{ backgroundImage: `url(${heroSlides[heroIndex].image})` }}
+          />
+        </AnimatePresence>
+
+        <div className="absolute inset-0 bg-gradient-to-r from-[#102B3B]/95 via-[#102B3B]/75 to-[#102B3B]/30" />
+
+        {/* Content */}
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-20 md:py-28">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={heroIndex}
+              initial="hidden"
+              animate="visible"
+              exit={{ opacity: 0, y: -20, transition: { duration: 0.4 } }}
+              variants={stagger}
+              className="max-w-3xl"
+            >
+              <motion.h1
+                variants={fadeUp}
+                className="text-3xl font-bold leading-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
+              >
+                {heroSlides[heroIndex].lines[0]}
+                <br />
+                {heroSlides[heroIndex].lines[1]}
+                <span className="text-[#5BB9F0]">
+                  {" "}
+                  {heroSlides[heroIndex].highlight}
+                </span>
+              </motion.h1>
+
+              <motion.p
+                variants={fadeUp}
+                className="mt-6 max-w-xl text-sm leading-7 text-gray-200 sm:text-base md:mt-7 md:text-lg md:leading-8"
+              >
+                {heroSlides[heroIndex].desc}
+              </motion.p>
+
+              <motion.div
+                variants={fadeUp}
+                className="mt-8 flex flex-wrap gap-3 sm:gap-4 md:mt-9"
+              >
+                <motion.a
+                  href="#products"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="flex items-center gap-3 rounded-full bg-[#2D6F9F] px-5 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-[#235A82] sm:px-7 sm:py-4 sm:text-base"
+                >
+                  Explore Products <ArrowRight size={19} />
+                </motion.a>
+
+                <motion.a
+                  href="#contact"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="flex items-center gap-3 rounded-full border border-white/60 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-[#142C3B] sm:px-7 sm:py-4 sm:text-base"
+                >
+                  Get a Quote <ArrowUpRight size={19} />
+                </motion.a>
+              </motion.div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* Arrows (ডেস্কটপে) */}
+        <button
+          onClick={heroPrev}
+          aria-label="Previous slide"
+          className="absolute left-4 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md transition hover:bg-[#2D6F9F] md:flex"
+        >
+          <ChevronLeft size={24} />
+        </button>
+        <button
+          onClick={heroNext}
+          aria-label="Next slide"
+          className="absolute right-4 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md transition hover:bg-[#2D6F9F] md:flex"
+        >
+          <ChevronRight size={24} />
+        </button>
+
+        {/* Dots */}
+        <div className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 gap-2 sm:bottom-24">
+          {heroSlides.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setHeroIndex(i)}
+              aria-label={`Go to slide ${i + 1}`}
+              className={`h-2 rounded-full transition-all duration-500 ${
+                i === heroIndex ? "w-8 bg-[#5BB9F0]" : "w-2 bg-white/50"
+              }`}
+            />
+          ))}
         </div>
 
         {/* Bottom label (মোবাইলে লুকানো) */}
-        <div className="absolute bottom-0 left-0 right-0 hidden border-t border-white/20 bg-[#142C3B]/50 backdrop-blur-md sm:block">
+        <div className="absolute bottom-0 left-0 right-0 z-10 hidden border-t border-white/20 bg-[#142C3B]/50 backdrop-blur-md sm:block">
           <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-4 px-6 py-5 text-sm text-white">
             <span>Precision Manufacturing</span>
             <span>Quality Driven Production</span>

@@ -1691,11 +1691,11 @@ const Main = () => {
   const heroPrev = () =>
     setHeroIndex((p) => (p - 1 + heroSlides.length) % heroSlides.length);
 
+  // সবসময় চলবে, কখনো থামবে না
   useEffect(() => {
-    if (heroPaused) return;
     const t = setTimeout(heroNext, HERO_TIME);
     return () => clearTimeout(t);
-  }, [heroIndex, heroPaused]);
+  }, [heroIndex]);
   const HERO_TIME = 6000;
   return (
     <main className="overflow-x-hidden">

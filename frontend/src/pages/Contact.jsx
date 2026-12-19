@@ -20,7 +20,6 @@ const CONTACT = {
   phoneHref: "+8801XXXXXXXXX", // digits only, with country code
   whatsapp: "", // e.g. "8801XXXXXXXXX" (digits only). Leave empty to hide the button.
   address: "Company Address, Narayanganj, Bangladesh",
-  mapQuery: "23.641406265856187, 90.5305606258337", // put the exact factory address here
 };
 
 const PRODUCT_TYPES = [
@@ -350,9 +349,7 @@ const Contact = () => {
       >
         <iframe
           title="Gazaria factory location map"
-          src={`https://www.google.com/maps?q=${encodeURIComponent(
-            CONTACT.mapQuery,
-          )}&output=embed`}
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7310.10391271544!2d90.52345813671637!3d23.638310283669195!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b389e8718e8b%3A0x9a764765d4ba6cd!2sGazaria%20Elastic%20Industries%20ltd!5e0!3m2!1sen!2sus!4v1797688537152!5m2!1sen!2sus"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           className="block h-80 w-full border-0 md:h-96"

@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import Logo from "../../assets/logo.png";
-import MobileLogo from "../../assets/logo2.png";
+import Logo from "../../assets/logo.webp";
+
 import { Phone, Menu, X, ChevronRight } from "lucide-react";
 
 const MotionLink = motion.create(Link);

@@ -11,8 +11,8 @@ const MENU = [
   { label: "Home", path: "/", type: "route" },
   { label: "Products", path: "/products", type: "route" },
   { label: "Work", path: "/#work", type: "anchor" },
-  { label: "About", path: "/#about", type: "anchor" },
-  { label: "Contact", path: "/#contact", type: "anchor" },
+  { label: "About", path: "/about", type: "route" },
+  { label: "Contact", path: "/contact", type: "route" },
 ];
 
 const containerVariants = {

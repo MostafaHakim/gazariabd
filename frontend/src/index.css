@@ -1,1 +1,17 @@
 @import "tailwindcss";
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #2d6f9f #f3f7fa; /* থাম্ব, ট্র্যাক */
+  scroll-behavior: smooth;
+}
+html::-webkit-scrollbar {
+  width: 8px;
+}
+html::-webkit-scrollbar-track {
+  background: #f3f7fa;
+}
+html::-webkit-scrollbar-thumb {
+  background: #2d6f9f;
+  border-radius: 8px;
+}

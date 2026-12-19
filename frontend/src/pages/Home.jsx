@@ -12,7 +12,7 @@ const Home = () => {
   const isHome = location.pathname === "/";
 
   return (
-    <div className="overflow-hidden bg-white">
+    <div className="overflow-x-clip bg-white">
       <Navbar />
 
       {isHome ? <Main /> : <Outlet />}

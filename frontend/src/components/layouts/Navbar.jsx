@@ -95,7 +95,7 @@ const Navbar = () => {
       initial={{ opacity: 0, y: -30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="sticky top-0 z-50 border-b border-[#DCE9F1] bg-white/95 shadow-sm backdrop-blur-lg"
+      className="sticky top-0 z-50 border-b border-[#DCE9F1] bg-white/80 shadow-sm backdrop-blur-lg"
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 md:px-6">
         {/* Desktop Logo */}

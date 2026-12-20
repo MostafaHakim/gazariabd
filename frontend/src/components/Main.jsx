@@ -41,10 +41,13 @@ import Hero from "../assets/hero.webp";
 import Logo from "../assets/logo2.webp";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "react-router-dom";
 
 /* ============================================================
    DATA
 ============================================================ */
+
+const MotionLink = motion.create(Link);
 
 const certificates = [
   { title: "Certificate One", image: Cer1 },
@@ -55,14 +58,14 @@ const certificates = [
 
 // Row 1 (3) / Row 2 (5) / Row 3 (2)
 const sisterBanners = [
-  { name: "Sister Concern 1", banner: SisImage01, span: "lg:col-span-2" },
-  { name: "Sister Concern 2", banner: SisImage02, span: "lg:col-span-2" },
-  { name: "Sister Concern 3", banner: SisImage03, span: "lg:col-span-2" },
-  { name: "Sister Concern 4", banner: SisImage04, span: "lg:col-span-1" },
-  { name: "Sister Concern 5", banner: SisImage05, span: "lg:col-span-1" },
-  { name: "Sister Concern 6", banner: SisImage06, span: "lg:col-span-1" },
-  { name: "Sister Concern 7", banner: SisImage07, span: "lg:col-span-1" },
-  { name: "Sister Concern 8", banner: SisImage08, span: "lg:col-span-1" },
+  { name: "Gazaria Accessories Limited", slug: "gazaria-accessories", banner: SisImage01, span: "lg:col-span-2" },
+  { name: "Gazaria Logistics", slug: "gazaria-logistics", banner: SisImage02, span: "lg:col-span-2" },
+  { name: "MegaBox Limited", slug: "megabox", banner: SisImage03, span: "lg:col-span-2" },
+  { name: "Gazaria Fashion Ltd", slug: "gazaria-fashion", banner: SisImage04, span: "lg:col-span-1" },
+  { name: "Gazaria Elastic Industries", slug: "gazaria-elastic", banner: SisImage05, span: "lg:col-span-1" },
+  { name: "Prisma Textile Ltd", slug: "prisma-textile", banner: SisImage06, span: "lg:col-span-1" },
+  { name: "Renova Fashion Ltd", slug: "renova-fashion", banner: SisImage07, span: "lg:col-span-1" },
+  { name: "Gazaria Yarn Dyeing", slug: "gazaria-yarn-dyeing", banner: SisImage08, span: "lg:col-span-1" },
   // TODO: এখানে আসল ৯ ও ১০ নম্বর ইমেজ বসান (এখন ডুপ্লিকেট)
   { name: "Sister Concern 9", banner: SisImage02, span: "lg:col-span-3" },
   { name: "Sister Concern 10", banner: SisImage06, span: "lg:col-span-3" },
@@ -834,29 +837,62 @@ const Main = () => {
             }}
             className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6"
           >
-            {sisterBanners.map((item) => (
-              <motion.div
-                key={item.name}
-                variants={{
-                  hidden: { opacity: 0, y: 30, scale: 0.95 },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                    transition: { duration: 0.6, ease: "easeOut" },
-                  },
-                }}
-                whileHover={{ y: -6 }}
-                className={`group overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition-shadow duration-300 hover:shadow-xl ${item.span}`}
-              >
-                <img
-                  src={item.banner}
-                  alt={item.name}
-                  loading="lazy"
-                  className="h-24 w-full object-contain p-3 transition-transform duration-500 group-hover:scale-105 sm:h-32 lg:h-36"
-                />
-              </motion.div>
-            ))}
+            {sisterBanners.map((item) => {
+              const Card = item.slug ? MotionLink : motion.div;
+              const linkProps = item.slug
+                ? {
+                    to: `/concerns/${item.slug}`,
+                    "aria-label": `${item.name} - view details`,
+                  }
+                : {};
+
+              return (
+                <Card
+                  key={item.name}
+                  {...linkProps}
+                  variants={{
+                    hidden: { opacity: 0, y: 30, scale: 0.95 },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      scale: 1,
+                      transition: { duration: 0.6, ease: "easeOut" },
+                    },
+                  }}
+                  whileHover={{ y: -6 }}
+                  className={`group relative block overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition-shadow duration-300 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D6F9F] ${item.span} ${
+                    item.slug ? "cursor-pointer" : ""
+                  }`}
+                >
+                  <img
+                    src={item.banner}
+                    alt={item.name}
+                    loading="lazy"
+                    className="h-24 w-full object-contain p-3 transition-transform duration-500 group-hover:scale-105 sm:h-32 lg:h-36"
+                  />
+
+                  {item.slug && (
+                    <>
+                      {/* সবসময় দেখা যাওয়া ছোট তীর (মোবাইলে হোভার নেই) */}
+                      <span
+                        aria-hidden="true"
+                        className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#EAF3F9] text-[#2D6F9F] transition group-hover:bg-[#2D6F9F] group-hover:text-white"
+                      >
+                        <ArrowUpRight size={14} />
+                      </span>
+
+                      {/* হোভারে নিচ থেকে উঠে আসা লেখা */}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-[#142C3B] to-[#142C3B]/80 py-1.5 text-center text-xs font-semibold text-white transition-transform duration-300 group-hover:translate-y-0"
+                      >
+                        View details
+                      </span>
+                    </>
+                  )}
+                </Card>
+              );
+            })}
           </motion.div>
         </div>
       </section>

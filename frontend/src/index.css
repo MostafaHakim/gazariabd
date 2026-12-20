@@ -15,3 +15,19 @@ html::-webkit-scrollbar-thumb {
   background: #2d6f9f;
   border-radius: 8px;
 }
+
+.company-map-label {
+  background: #ffffff !important;
+  border: 1px solid #dce9f1 !important;
+  border-radius: 6px !important;
+  padding: 5px 9px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #142c3b !important;
+  white-space: nowrap !important;
+}
+
+.company-map-label::before {
+  border-right-color: #ffffff !important;
+}

@@ -64,10 +64,19 @@ export const CONCERNS = [
       },
     ],
     process: [
-      { title: "Brief", text: "You share the sample, specification and quantity." },
-      { title: "Development", text: "Our team makes a sample for your approval." },
+      {
+        title: "Brief",
+        text: "You share the sample, specification and quantity.",
+      },
+      {
+        title: "Development",
+        text: "Our team makes a sample for your approval.",
+      },
       { title: "Production", text: "Bulk production on modern machinery." },
-      { title: "Delivery", text: "Checked, packed and delivered by the agreed date." },
+      {
+        title: "Delivery",
+        text: "Checked, packed and delivered by the agreed date.",
+      },
     ],
     highlights: [
       "Made to the buyer's specification",
@@ -119,7 +128,10 @@ export const CONCERNS = [
       },
     ],
     process: [
-      { title: "Request", text: "Tell us what to move, from where and by when." },
+      {
+        title: "Request",
+        text: "Tell us what to move, from where and by when.",
+      },
       { title: "Plan", text: "We arrange the vehicle and the route." },
       { title: "Move", text: "Goods are loaded, secured and dispatched." },
       { title: "Confirm", text: "Delivery is confirmed with you on arrival." },
@@ -171,7 +183,10 @@ export const CONCERNS = [
       },
     ],
     process: [
-      { title: "Specify", text: "Share the product size, weight and print needs." },
+      {
+        title: "Specify",
+        text: "Share the product size, weight and print needs.",
+      },
       { title: "Sample", text: "We make a sample box for approval." },
       { title: "Produce", text: "Bulk production with checks along the line." },
       { title: "Supply", text: "Delivered in time for your packing schedule." },
@@ -228,7 +243,10 @@ export const CONCERNS = [
     process: [
       { title: "Sample", text: "Pattern and sample made to your approval." },
       { title: "Cut", text: "Fabric cut and prepared for the line." },
-      { title: "Sew and finish", text: "Sewing, pressing and finishing with checks." },
+      {
+        title: "Sew and finish",
+        text: "Sewing, pressing and finishing with checks.",
+      },
       { title: "Ship", text: "Packed and shipped to your schedule." },
     ],
     highlights: [
@@ -281,7 +299,10 @@ export const CONCERNS = [
       { title: "Enquiry", text: "Send the type, width, colour and quantity." },
       { title: "Develop", text: "Our team develops a sample to match." },
       { title: "Produce", text: "Bulk production on modern machinery." },
-      { title: "Deliver", text: "Checked against your specification and delivered." },
+      {
+        title: "Deliver",
+        text: "Checked against your specification and delivered.",
+      },
     ],
     highlights: [
       "Six elastic types under one roof",
@@ -447,6 +468,114 @@ export const CONCERNS = [
       "Shade consistent across batches",
       "Supports the whole group's colour needs",
       "Tested for colour fastness",
+    ],
+    location: { address: LOCATION },
+  },
+  /* ---------------- 2. LOGISTICS ---------------- */
+  {
+    slug: "gazaria-logistics",
+    name: "Gazaria Logistics",
+    short: "Logistics",
+    category: "Transport & Logistics",
+    logo: SisImage02,
+    accent: "#F26A21",
+    accentDark: "#B94A0E",
+    tagline: "Moving the group's goods, and yours, safely and on schedule.",
+    intro:
+      "Gazaria Logistics moves raw materials and finished goods for the group and its customers, with a focus on reliable, on-time delivery.",
+    about: [
+      "Production only counts when the goods arrive. Gazaria Logistics connects our factories, suppliers and buyers so that materials come in and finished orders go out without delay.",
+      "Because we serve the whole group, we understand the deadlines of garment and accessories orders and plan transport around them.",
+    ],
+    services: [
+      {
+        icon: "Truck",
+        title: "Road transport",
+        text: "Dependable vehicles for materials and finished goods.",
+      },
+      {
+        icon: "Route",
+        title: "Route planning",
+        text: "Planned trips that keep delivery dates on track.",
+      },
+      {
+        icon: "Warehouse",
+        title: "Handling and storage",
+        text: "Careful loading, unloading and short-term storage.",
+      },
+      {
+        icon: "Timer",
+        title: "On-time delivery",
+        text: "We plan backwards from your delivery date.",
+      },
+      /* ---------------- 6. PRISMA TEXTILE ---------------- */
+      {
+        slug: "prisma-textile",
+        name: "Prisma Textile Ltd",
+        short: "Prisma",
+        category: "Textile",
+        logo: SisImage06,
+        accent: "#E5174F",
+        accentDark: "#14264F",
+        tagline: "Textile production built on quality and consistency.",
+        intro:
+          "Prisma Textile Ltd produces textiles for the garment industry, with careful quality control and a reliable supply you can plan around.",
+        about: [
+          "Prisma Textile Ltd focuses on dependable textile production for garment makers who need fabric that behaves the same from the first order to the tenth.",
+          "Working within Gazaria Group, we are close to dyeing, accessories and garment making, so fabric and finishing can be coordinated.",
+        ],
+        services: [
+          {
+            icon: "Layers",
+            title: "Fabric production",
+            text: "Fabric made to the construction and weight your garment needs.",
+          },
+          {
+            icon: "FlaskConical",
+            title: "Testing",
+            text: "Checks on strength, shrinkage and colour fastness.",
+          },
+          {
+            icon: "Droplets",
+            title: "Dyeing coordination",
+            text: "Works closely with Gazaria Yarn Dyeing for colour work.",
+          },
+          {
+            icon: "Boxes",
+            title: "Repeat supply",
+            text: "Consistent quality across repeat orders.",
+          },
+        ],
+        process: [
+          { title: "Specify", text: "Agree the fabric, weight and colour." },
+          { title: "Make", text: "Production with checks along the way." },
+          { title: "Test", text: "Quality tests before dispatch." },
+          {
+            title: "Supply",
+            text: "Delivered in step with your cutting plan.",
+          },
+        ],
+        highlights: [
+          "Consistent across repeat orders",
+          "Tested before dispatch",
+          "Coordinated with group dyeing",
+        ],
+        location: { address: LOCATION },
+      },
+    ],
+    process: [
+      {
+        title: "Request",
+        text: "Tell us what to move, from where and by when.",
+      },
+      { title: "Plan", text: "We arrange the vehicle and the route." },
+      { title: "Move", text: "Goods are loaded, secured and dispatched." },
+      { title: "Confirm", text: "Delivery is confirmed with you on arrival." },
+    ],
+    highlights: [
+      "Built around factory deadlines",
+      "Serves the whole Gazaria group",
+      "Careful handling of every load",
     ],
     location: { address: LOCATION },
   },

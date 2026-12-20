@@ -312,7 +312,7 @@ const Hero = ({ c }) => {
               <span className="text-white">{c.short}</span>
             </motion.nav>
 
-            {/* ক্যাটাগরি পিল */}
+            {/* ক্যাটাগরি পিল
             <motion.span
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -324,12 +324,15 @@ const Hero = ({ c }) => {
                 style={{ backgroundColor: light }}
               />
               {c.category}
-            </motion.span>
+            </motion.span> */}
 
             {/* টাইটেল - শব্দ ধরে ধরে ওপরে উঠে আসে */}
             <h1 className="mt-6 flex flex-wrap gap-x-[0.28em] text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
               {words.map((w, i) => (
-                <span key={`${w}-${i}`} className="inline-block overflow-hidden pb-1">
+                <span
+                  key={`${w}-${i}`}
+                  className="inline-block overflow-hidden pb-1"
+                >
                   <motion.span
                     className="inline-block"
                     initial={{ y: "110%" }}
@@ -789,9 +792,7 @@ const CallToAction = ({ c }) => {
                     Find us
                   </p>
                   <p className="mt-1 font-bold">{c.name}</p>
-                  <p className="text-sm text-[#C9DCE8]">
-                    {c.location.address}
-                  </p>
+                  <p className="text-sm text-[#C9DCE8]">{c.location.address}</p>
                 </div>
               </div>
 

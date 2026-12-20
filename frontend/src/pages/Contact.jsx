@@ -441,6 +441,13 @@ const COMPANY_LOCATIONS = [
     position: [23.64712122751918, 90.53774300655783],
     address: "Narayanganj, Bangladesh",
   },
+  {
+    id: 4,
+    name: "Prisma Textile Limited",
+    type: "Garments & Textile",
+    position: [23.624571769958298, 90.60477490167479],
+    address: "Narayanganj, Bangladesh",
+  },
 ];
 
 /* ============================================================

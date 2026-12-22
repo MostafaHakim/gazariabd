@@ -1880,8 +1880,15 @@ const LogoPanel = ({ title, subtitle, items, className }) => (
 
 import Hero2 from "../assets/hero2.jpeg"; // নতুন ইমেজ
 import Hero3 from "../assets/hero3.jpeg"; // নতুন ইমেজ
-
+import HeroVideo from "./HeroVideo";
 const heroSlides = [
+  {
+    youtube: "https://www.youtube.com/watch?v=WqIWKTUD8C8", // আপনার লিংক
+    image: Hero, // ভিডিও লোড হওয়ার আগে এটা দেখাবে
+    lines: ["Modern Machines,", "Skilled"],
+    highlight: "Hands.",
+    desc: "Our own factory in Narayangonj combines advanced machinery with an experienced production team.",
+  },
   {
     image: Hero,
     lines: ["Innovation Woven", "Into Every"],
@@ -1952,10 +1959,21 @@ const Main = () => {
     setHeroIndex((p) => (p - 1 + heroSlides.length) % heroSlides.length);
 
   // সবসময় চলবে, কখনো থামবে না
+  // useEffect(() => {
+  //   const t = setTimeout(heroNext, HERO_TIME);
+  //   return () => clearTimeout(t);
+  // }, [heroIndex]);
+
   useEffect(() => {
-    const t = setTimeout(heroNext, HERO_TIME);
-    return () => clearTimeout(t);
-  }, [heroIndex]);
+    if (heroPaused || heroSlides[heroIndex].youtube) return; // ভিডিও স্লাইডে টাইমার বন্ধ
+
+    const timer = setTimeout(() => {
+      setHeroIndex((i) => (i + 1) % heroSlides.length);
+    }, 5000); // আপনার আগের সময় দিন
+
+    return () => clearTimeout(timer);
+  }, [heroIndex, heroPaused]);
+
   const HERO_TIME = 6000;
   return (
     <main className="overflow-x-hidden">
@@ -2037,6 +2055,15 @@ const Main = () => {
       >
         {/* Background slides */}
         <AnimatePresence initial={false}>
+          {/* <motion.div
+            key={heroIndex}
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "-30%", opacity: 0 }}
+            transition={{ duration: 1, ease: [0.77, 0, 0.18, 1] }}
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat md:bg-top"
+            style={{ backgroundImage: `url(${heroSlides[heroIndex].image})` }}
+          /> */}
           <motion.div
             key={heroIndex}
             initial={{ x: "100%" }}
@@ -2045,7 +2072,15 @@ const Main = () => {
             transition={{ duration: 1, ease: [0.77, 0, 0.18, 1] }}
             className="absolute inset-0 bg-cover bg-center bg-no-repeat md:bg-top"
             style={{ backgroundImage: `url(${heroSlides[heroIndex].image})` }}
-          />
+          >
+            {heroSlides[heroIndex].youtube && (
+              <HeroVideo
+                url={heroSlides[heroIndex].youtube}
+                poster={heroSlides[heroIndex].image}
+                onEnd={() => setHeroIndex((i) => (i + 1) % heroSlides.length)}
+              />
+            )}
+          </motion.div>
         </AnimatePresence>
 
         <div className="absolute inset-0 bg-gradient-to-r from-[#102B3B]/95 via-[#102B3B]/75 to-[#102B3B]/30" />

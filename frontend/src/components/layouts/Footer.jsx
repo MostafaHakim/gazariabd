@@ -94,7 +94,11 @@ const Footer = () => {
             {/* Social Links */}
             <div className="mt-6 flex gap-3">
               {[
-                { icon: FaFacebookSquare, href: "#", label: "Facebook" },
+                {
+                  icon: FaFacebookSquare,
+                  href: "https://www.facebook.com/GazariaAccesories.bd",
+                  label: "Facebook",
+                },
                 { icon: FaLinkedin, href: "#", label: "LinkedIn" },
                 { icon: FaInstagramSquare, href: "#", label: "Instagram" },
               ].map((social, index) => (
@@ -198,18 +202,23 @@ const Footer = () => {
               {[
                 {
                   icon: MapPin,
-                  text: "Company Address, Narayanganj, Bangladesh",
+                  text: "Dasergaul, Lokhonkhola, Bandar, Narayanganj-1400",
                   href: null,
                 },
                 {
                   icon: Phone,
-                  text: "+880 1XXXXXXXXX",
-                  href: "tel:+8801XXXXXXXXX",
+                  text: "+880 1916223375",
+                  href: "tel:+880116223375",
                 },
                 {
                   icon: Mail,
-                  text: "info@company.com",
-                  href: "mailto:info@company.com",
+                  text: "hridoyhasan@gazariabd.com",
+                  href: "mailto:hridoyhasan@gazariabd.com",
+                },
+                {
+                  icon: Mail,
+                  text: "riadulbijoy@gazariabd.com",
+                  href: "mailto:riadulbijoy@gazariabd.com",
                 },
               ].map((item, index) => (
                 <motion.div

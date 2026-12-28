@@ -10,7 +10,7 @@ const MotionLink = motion.create(Link);
 const MENU = [
   { label: "Home", path: "/", type: "route" },
   { label: "Products", path: "/products", type: "route" },
-  { label: "Work", path: "/#work", type: "anchor" },
+  { label: "News & Events", path: "/events", type: "anchor" },
   { label: "About", path: "/about", type: "route" },
   { label: "Contact", path: "/contact", type: "route" },
 ];

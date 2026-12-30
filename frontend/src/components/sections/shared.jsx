@@ -62,9 +62,6 @@ export const sisterBanners = [
     slug: "gazaria-yarn-dyeing",
     banner: SisImage08,
   },
-  // TODO: এখানে আসল ৯ ও ১০ নম্বর ইমেজ বসান (এখন ডুপ্লিকেট)
-  { name: "Sister Concern 9", slug: "gazaria-logistics", banner: SisImage02 },
-  { name: "Sister Concern 10", slug: "prisma-textile", banner: SisImage06 },
 ];
 
 export const products = [
@@ -73,34 +70,34 @@ export const products = [
     image: "https://www.nitex-bg.com/files/about/about2.jpg",
   },
   {
-    title: "Knitted Elastic",
+    title: "Jacquard Elastic",
     image:
-      "https://5.imimg.com/data5/SELLER/Default/2024/1/381890518/QK/XX/YN/15825814/colored-knitted-elastic-1000x1000.jpg",
+      "https://res.cloudinary.com/n6kyfenu/image/upload/v1798609577/jacquard-Elastic-300x300.jpg",
   },
   {
-    title: "Knitted Elastic 2",
+    title: "Woven Elastic",
     image:
-      "https://5.imimg.com/data5/SELLER/Default/2024/1/381890518/QK/XX/YN/15825814/colored-knitted-elastic-1000x1000.jpg",
+      "https://res.cloudinary.com/n6kyfenu/image/upload/v1798609822/woven_elastic.jpg",
   },
   {
-    title: "Knitted Elastic 3",
+    title: "Drawstring",
     image:
-      "https://5.imimg.com/data5/SELLER/Default/2024/1/381890518/QK/XX/YN/15825814/colored-knitted-elastic-1000x1000.jpg",
+      "https://res.cloudinary.com/n6kyfenu/image/upload/v1798609957/images.jpg",
   },
   {
-    title: "Knitted Elastic 4",
+    title: "Packaging-boxes",
     image:
-      "https://5.imimg.com/data5/SELLER/Default/2024/1/381890518/QK/XX/YN/15825814/colored-knitted-elastic-1000x1000.jpg",
+      "https://res.cloudinary.com/n6kyfenu/image/upload/v1798610086/images_1.jpg",
   },
   {
-    title: "Knitted Elastic 5",
+    title: "Printed Gum Tape",
     image:
-      "https://5.imimg.com/data5/SELLER/Default/2024/1/381890518/QK/XX/YN/15825814/colored-knitted-elastic-1000x1000.jpg",
+      "https://res.cloudinary.com/n6kyfenu/image/upload/v1798610177/gum-tape.webp",
   },
   {
-    title: "Knitted Elastic 6",
+    title: "Plen Elastic",
     image:
-      "https://5.imimg.com/data5/SELLER/Default/2024/1/381890518/QK/XX/YN/15825814/colored-knitted-elastic-1000x1000.jpg",
+      "https://res.cloudinary.com/n6kyfenu/image/upload/v1798610289/images_2.jpg",
   },
   {
     title: "Jacquard Elastic",

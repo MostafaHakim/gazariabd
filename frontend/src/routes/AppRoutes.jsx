@@ -5,6 +5,8 @@ import About from "../pages/About";
 import Contact from "../pages/Contact";
 import Concern from "../pages/Concern";
 import Events from "../pages/Events";
+import Gallery from "../pages/Gallery";
+import Team from "../pages/Team";
 
 const AppRoutes = () => {
   return (
@@ -15,6 +17,8 @@ const AppRoutes = () => {
           <Route path="about" element={<About />} />
           <Route path="events" element={<Events />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="gallery" element={<Gallery />} />
+          <Route path="team" element={<Team />} />
           <Route path="concerns/:slug" element={<Concern />} />
         </Route>
       </Routes>

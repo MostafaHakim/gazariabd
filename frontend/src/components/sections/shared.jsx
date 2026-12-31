@@ -17,18 +17,6 @@ import Crs5 from "../../assets/crs5.webp";
 import { Factory, Layers3, ShieldCheck, Truck, Settings } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import Brand1 from "../../assets/brand1.jpeg";
-import Brand2 from "../../assets/brand2.jpeg";
-import Brand3 from "../../assets/brand3.jpeg";
-import Brand4 from "../../assets/brand4.jpeg";
-import Brand5 from "../../assets/brand5.jpeg";
-import Brand6 from "../../assets/brand6.jpeg";
-import Vendor1 from "../../assets/vendor6.jpeg";
-import Vendor2 from "../../assets/vendor6.jpeg";
-import Vendor3 from "../../assets/vendor6.jpeg";
-import Vendor4 from "../../assets/vendor6.jpeg";
-import Vendor5 from "../../assets/vendor6.jpeg";
-import Vendor6 from "../../assets/vendor6.jpeg";
 
 export const MotionLink = motion.create(Link);
 
@@ -260,21 +248,57 @@ export const SectionTitle = ({ subtitle, title, description }) => (
 );
 
 export const brands = [
-  { name: "Brand 1", logo: Brand1 },
-  { name: "Brand 2", logo: Brand2 },
-  { name: "Brand 3", logo: Brand3 },
-  { name: "Brand 4", logo: Brand4 },
-  { name: "Brand 5", logo: Brand5 },
-  { name: "Brand 6", logo: Brand6 },
+  {
+    name: "Brand 1",
+    logo: "https://res.cloudinary.com/n6kyfenu/image/upload/v1798720405/brand4.webp",
+  },
+  {
+    name: "Brand 2",
+    logo: "https://res.cloudinary.com/n6kyfenu/image/upload/v1798720403/brand1.webp",
+  },
+  {
+    name: "Brand 3",
+    logo: "https://res.cloudinary.com/n6kyfenu/image/upload/v1798720407/brand7.webp",
+  },
+  {
+    name: "Brand 4",
+    logo: "https://res.cloudinary.com/n6kyfenu/image/upload/v1798720404/brand2.webp",
+  },
+  {
+    name: "Brand 5",
+    logo: "https://res.cloudinary.com/n6kyfenu/image/upload/v1798720406/brand6.webp",
+  },
+  {
+    name: "Brand 6",
+    logo: "https://res.cloudinary.com/n6kyfenu/image/upload/v1798720406/brand5.webp",
+  },
 ];
 
 export const vendors = [
-  { name: "Vendor 1", logo: Vendor1 },
-  { name: "Vendor 2", logo: Vendor2 },
-  { name: "Vendor 3", logo: Vendor3 },
-  { name: "Vendor 4", logo: Vendor4 },
-  { name: "Vendor 5", logo: Vendor5 },
-  { name: "Vendor 6", logo: Vendor6 },
+  {
+    name: "Vendor 1",
+    logo: "https://res.cloudinary.com/n6kyfenu/image/upload/v1798720111/Gemini_Generated_Image_8.jpg",
+  },
+  {
+    name: "Vendor 2",
+    logo: "https://res.cloudinary.com/n6kyfenu/image/upload/v1798720109/Gemini_Generated_Image_10.jpg",
+  },
+  {
+    name: "Vendor 3",
+    logo: "https://res.cloudinary.com/n6kyfenu/image/upload/v1798720109/Gemini_Generated_Image_9.jpg",
+  },
+  {
+    name: "Vendor 4",
+    logo: "https://res.cloudinary.com/n6kyfenu/image/upload/v1798720110/Gemini_Generated_Image_e1c2043ba2fd078a.jpg",
+  },
+  {
+    name: "Vendor 5",
+    logo: "https://res.cloudinary.com/n6kyfenu/image/upload/v1798720273/Gemini_Generated_Image_13.jpg",
+  },
+  {
+    name: "Vendor 6",
+    logo: "https://res.cloudinary.com/n6kyfenu/image/upload/v1798720273/Gemini_Generated_Image_13.jpg",
+  },
 ];
 
 export const LogoPanel = ({ title, subtitle, items, className }) => (
@@ -293,7 +317,7 @@ export const LogoPanel = ({ title, subtitle, items, className }) => (
             src={item.logo}
             alt={item.name}
             loading="lazy"
-            className="max-h-full max-w-full object-contain grayscale transition duration-300 group-hover:grayscale-0"
+            className="max-h-full max-w-full object-contain  transition duration-300 "
           />
         </motion.div>
       ))}

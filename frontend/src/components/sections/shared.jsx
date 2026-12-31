@@ -67,7 +67,8 @@ export const sisterBanners = [
 export const products = [
   {
     title: "Woven Elastic",
-    image: "https://www.nitex-bg.com/files/about/about2.jpg",
+    image:
+      "https://res.cloudinary.com/n6kyfenu/image/upload/v1798718419/WhatsApp_Image_2026-12-31_at_4.30.00_PM.jpg",
   },
   {
     title: "Jacquard Elastic",
@@ -100,9 +101,9 @@ export const products = [
       "https://res.cloudinary.com/n6kyfenu/image/upload/v1798610289/images_2.jpg",
   },
   {
-    title: "Jacquard Elastic",
+    title: "Poly Bags",
     image:
-      "https://static.wixstatic.com/media/1f6430_4cdf24693c2841df86c994d4a95e8a93~mv2.jpg/v1/fill/w_863%2Ch_575%2Cq_90%2Cenc_avif%2Cquality_auto/1f6430_4cdf24693c2841df86c994d4a95e8a93~mv2.jpg",
+      "https://res.cloudinary.com/n6kyfenu/image/upload/v1798718418/WhatsApp_Image_2026-12-31_at_4.30.05_PM.jpg",
   },
 ];
 

@@ -611,10 +611,10 @@ const MENU = [
       { label: "About Us", path: "/about" },
       { label: "News & Events", path: "/events" },
       { label: "Contact Us", path: "/contact" },
+      { label: "Our Team", path: "/team" },
     ],
   },
   { label: "Gallery", path: "/gallery" },
-  { label: "Our Team", path: "/team" },
 ];
 
 const drawerVariants = {

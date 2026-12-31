@@ -852,8 +852,11 @@ const Navbar = () => {
             >
               <div className="mb-3 flex items-center justify-between">
                 <Link to="/" onClick={() => setOpen(false)}>
-                  <img src={Logo} alt="Company Logo" className="w-22" />
+                  <AnimatedLogo src={Logo} className="w-22" />
                 </Link>
+                {/* <Link to="/" onClick={() => setOpen(false)}>
+                  <img src={Logo} alt="Company Logo" className="w-22" />
+                </Link> */}
                 <button
                   type="button"
                   onClick={() => setOpen(false)}

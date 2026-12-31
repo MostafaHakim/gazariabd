@@ -99,7 +99,11 @@ const Footer = () => {
                   href: "https://www.facebook.com/GazariaAccesories.bd",
                   label: "Facebook",
                 },
-                { icon: FaLinkedin, href: "#", label: "LinkedIn" },
+                {
+                  icon: FaLinkedin,
+                  href: "https://www.linkedin.com/in/gazaria-group-a0b455459",
+                  label: "LinkedIn",
+                },
                 { icon: FaInstagramSquare, href: "#", label: "Instagram" },
               ].map((social, index) => (
                 <motion.a

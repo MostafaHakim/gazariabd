@@ -598,6 +598,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Logo from "../../assets/logo.webp";
 
 import { Phone, Menu, X, ChevronRight, ChevronDown } from "lucide-react";
+import AnimatedLogo from "./AnimatedLogo";
 
 const MotionLink = motion.create(Link);
 
@@ -716,11 +717,12 @@ const Navbar = () => {
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 md:px-6">
           <Link to="/" className="py-0.5 md:py-0">
-            <img
+            <AnimatedLogo src={Logo} className="w-22 md:w-40" />
+            {/* <img
               src={Logo}
               alt="Company Logo"
               className="w-22 object-contain md:w-40"
-            />
+            /> */}
           </Link>
 
           {/* Desktop Navigation */}

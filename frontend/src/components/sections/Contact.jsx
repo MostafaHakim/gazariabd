@@ -1,6 +1,6 @@
 import { ArrowUpRight, Phone } from "lucide-react";
 import { motion } from "framer-motion";
-
+import { Link } from "react-router-dom";
 const Contact = () => {
   return (
     <>
@@ -34,7 +34,7 @@ const Contact = () => {
 
           {/* TODO: আসল ইমেইল বসান */}
           <motion.a
-            href="mailto:info@company.com"
+            href="/contact"
             whileHover={{ scale: 1.06 }}
             whileTap={{ scale: 0.95 }}
             className="mt-9 inline-flex items-center gap-3 rounded-full bg-[#2D6F9F] px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-[#235A82] sm:px-8 sm:py-4"

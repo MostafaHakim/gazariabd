@@ -132,8 +132,17 @@ const BURSTS = [
 ];
 
 // ৭ বসার সাথে সাথে ফুটবে
-const Fireworks = () =>
-  BURSTS.map(([left, top, wait], b) => (
+const Fireworks = () => {
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setShow(true), WALK * 1000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (!show) return null;
+
+  return BURSTS.map(([left, top, wait], b) => (
     <span key={b} className="pointer-events-none absolute h-0 w-0" style={{ left, top }}>
       {Array.from({ length: 18 }, (_, i) => {
         const angle = (i / 18) * Math.PI * 2;
@@ -154,7 +163,7 @@ const Fireworks = () =>
               opacity: [1, 1, 0],
             }}
             transition={{
-              delay: WALK + wait,
+              delay: wait,
               duration: 1.2,
               times: [0, 0.6, 1],
               ease: "easeOut",
@@ -166,6 +175,7 @@ const Fireworks = () =>
       })}
     </span>
   ));
+};
 
 const Year = () => (
   <motion.span
@@ -245,11 +255,11 @@ const AnimatedLogo = ({ src, alt = "Company Logo", className = "" }) => {
   }, [reduceMotion]);
 
   return (
-    <span className="inline-flex flex-col items-center pt-2">
+    <span className="flex w-fit flex-col items-center pt-2">
       <span
         role="img"
         aria-label="2027"
-        className="relative z-10 -mb-3 flex h-[1.1em] items-start justify-center text-sm font-black leading-none md:-mb-5 md:text-xl"
+        className="relative z-10 -mb-3 flex h-[1.1em] shrink-0 items-start justify-center text-sm font-black leading-none md:-mb-5 md:text-xl"
       >
         {reduceMotion ? (
           <>
